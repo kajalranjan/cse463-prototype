@@ -17,14 +17,14 @@ const COLOURS = {
   "Maroon":{hex:"#6B1F28",motif:"#E4B9A2",fam:["Red"]}
 };
 const P = [
- {id:"p1",name:"Cotton Silk Hand Block Printed Dupatta",craft:"Hand Block Print",fabric:"Cotton Silk",colours:["Natural-Pink","Natural-Green"],price:1405,mrp:1499,pattern:"block",dims:"2.25 m × 0.90 m",care:"Dry clean only"},
- {id:"p2",name:"Cotton Chikankari Dupatta",craft:"Chikankari",fabric:"Cotton",colours:["Ivory","Light Grey"],price:1890,mrp:2100,pattern:"chikan",dims:"2.30 m × 0.95 m",care:"Gentle hand wash"},
- {id:"p3",name:"Cotton Dabu Print Dupatta",craft:"Dabu Print",fabric:"Cotton",colours:["Indigo","Rust"],price:1290,mrp:1290,pattern:"dabu",dims:"2.25 m × 0.90 m",care:"Hand wash separately"},
- {id:"p4",name:"Chanderi Zari Border Dupatta",craft:"Handwoven",fabric:"Chanderi",colours:["Off-White","Peach"],price:2490,mrp:2490,pattern:"zari",dims:"2.40 m × 0.95 m",care:"Dry clean only"},
- {id:"p5",name:"Cotton Silk Chikankari Dupatta",craft:"Chikankari",fabric:"Cotton Silk",colours:["Natural White","Grey"],price:4199,mrp:5999,pattern:"chikan",dims:"2.40 m × 1.00 m",care:"Dry clean only"},
- {id:"p6",name:"Cotton Bandhani Dupatta",craft:"Bandhani",fabric:"Cotton",colours:["Mustard","Red"],price:990,mrp:1100,pattern:"dots",dims:"2.20 m × 0.90 m",care:"Hand wash separately"},
- {id:"p7",name:"Linen Embroidered Dupatta",craft:"Embroidered",fabric:"Linen",colours:["Sage","Ivory"],price:1650,mrp:1650,pattern:"chikan",dims:"2.25 m × 0.90 m",care:"Gentle hand wash"},
- {id:"p8",name:"Silk Ajrakh Dupatta",craft:"Ajrakh",fabric:"Silk",colours:["Black","Maroon"],price:3290,mrp:3290,pattern:"dabu",dims:"2.40 m × 1.00 m",care:"Dry clean only"}
+ {id:"p1",feel:"Soft, light cotton silk with a slight sheen; hand block print feels matte",name:"Cotton Silk Hand Block Printed Dupatta",craft:"Hand Block Print",fabric:"Cotton Silk",colours:["Natural-Pink","Natural-Green"],price:1405,mrp:1499,pattern:"block",dims:"2.25 m × 0.90 m",care:"Dry clean only"},
+ {id:"p2",feel:"Soft, airy cotton; raised hand embroidery you can feel",name:"Cotton Chikankari Dupatta",craft:"Chikankari",fabric:"Cotton",colours:["Ivory","Light Grey"],price:1890,mrp:2100,pattern:"chikan",dims:"2.30 m × 0.95 m",care:"Gentle hand wash"},
+ {id:"p3",feel:"Medium-weight cotton with a slightly rough, hand-printed feel",name:"Cotton Dabu Print Dupatta",craft:"Dabu Print",fabric:"Cotton",colours:["Indigo","Rust"],price:1290,mrp:1290,pattern:"dabu",dims:"2.25 m × 0.90 m",care:"Hand wash separately"},
+ {id:"p4",feel:"Light, crisp Chanderi with a subtle shine and metallic border",name:"Chanderi Zari Border Dupatta",craft:"Handwoven",fabric:"Chanderi",colours:["Off-White","Peach"],price:2490,mrp:2490,pattern:"zari",dims:"2.40 m × 0.95 m",care:"Dry clean only"},
+ {id:"p5",feel:"Smooth cotton silk with a soft drape and raised embroidery",name:"Cotton Silk Chikankari Dupatta",craft:"Chikankari",fabric:"Cotton Silk",colours:["Natural White","Grey"],price:4199,mrp:5999,pattern:"chikan",dims:"2.40 m × 1.00 m",care:"Dry clean only"},
+ {id:"p6",feel:"Light cotton with tiny tied (bandhani) dots you can feel",name:"Cotton Bandhani Dupatta",craft:"Bandhani",fabric:"Cotton",colours:["Mustard","Red"],price:990,mrp:1100,pattern:"dots",dims:"2.20 m × 0.90 m",care:"Hand wash separately"},
+ {id:"p7",feel:"Textured, breathable linen that softens with washing",name:"Linen Embroidered Dupatta",craft:"Embroidered",fabric:"Linen",colours:["Sage","Ivory"],price:1650,mrp:1650,pattern:"chikan",dims:"2.25 m × 0.90 m",care:"Gentle hand wash"},
+ {id:"p8",feel:"Smooth silk with a soft sheen; printed, so flat to the touch",name:"Silk Ajrakh Dupatta",craft:"Ajrakh",fabric:"Silk",colours:["Black","Maroon"],price:3290,mrp:3290,pattern:"dabu",dims:"2.40 m × 1.00 m",care:"Dry clean only"}
 ];
 const byId = id => P.find(p=>p.id===id);
 const FABRICS = ["Cotton","Cotton Silk","Chanderi","Linen","Silk"];
@@ -39,7 +39,7 @@ let st;
 function fresh(){ return {
   screen:"S1", filters:{fabric:[],fam:[],price:[]}, pid:null, colour:null, editIndex:null,
   pin:"", pinMsg:null, bag:[], form:{name:"",phone:"",email:"",addr1:"",addr2:"",city:"",state:"",pin:""},
-  pay:"UPI", errors:{}, triedSubmit:false, soldOut:{}, recoveryDone:false, change:null, orderNo:null, toast:null, modal:null
+  pay:"UPI", errors:{}, triedSubmit:false, soldOut:{}, recoveryDone:false, recoveryBrowse:null, saved:[], stripped:{}, change:null, orderNo:null, toast:null, modal:null
 };}
 st = fresh();
 
@@ -64,7 +64,7 @@ function img(p, colour, extra=""){
   else if(p.pattern==="dabu") motif=`<rect x="5" y="5" width="10" height="10" transform="rotate(45 10 10)" fill="none" stroke="${c.motif}" stroke-width="1.5"/>`;
   else if(p.pattern==="zari") motif=`<circle cx="10" cy="10" r="1.6" fill="${c.motif}"/>`;
   else motif=`<circle cx="5" cy="5" r="1.8" fill="${c.motif}"/><circle cx="15" cy="15" r="1.8" fill="${c.motif}"/>`;
-  return `<svg class="img ${extra}" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(colour+' '+p.name)}">
+  return `<svg class="img ${extra}" width="100%" viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(colour+' '+p.name)}">
    <defs><pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse">${motif}</pattern>
    <linearGradient id="g${id}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".10"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>
    <rect width="200" height="250" fill="#E9E4DC"/>
@@ -89,7 +89,8 @@ function S1(){
      &&(!f.price.length||f.price.some(i=>p.price>=PRICES[i][1]&&p.price<=PRICES[i][2])));
   const chips=[...f.fabric.map(v=>["fabric",v,v]),...f.fam.map(v=>["fam",v,v]),...f.price.map(v=>["price",v,PRICES[v][0]])];
   const box=(grp,val,label,dot="")=>`<label><input type="checkbox" data-f="${grp}" data-v="${val}" ${f[grp].includes(val)?"checked":""}>${dot}${label}</label>`;
-  return `<div class="crumb">Home / Women / Dupattas</div>
+  const rb=st.recoveryBrowse?`<div class="notice info" style="margin-bottom:14px"><span class="ic">i</span><div><b>${esc(st.recoveryBrowse.old)} sold out</b> and was removed from your bag. Your delivery address and payment are saved: pick another dupatta and you’ll go straight to review.</div></div>`:"";
+  return `${rb}<div class="crumb">Home / Women / Dupattas</div>
   <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:8px"><h1 style="font-size:36px">Dupattas</h1><span class="muted">${list.length} of ${P.length} items</span></div>
   <div class="listing">
    <aside class="filters" aria-label="Filters">
@@ -133,7 +134,7 @@ function S2(){
      <button class="btn" style="flex:1" id="addBtn" ${isSold(p.id,c)?"disabled":""}>${editing?"UPDATE ITEM IN BAG":"ADD TO BAG"}</button>
     </div>
     ${editing?`<div style="margin-top:8px"><button class="link small" id="cancelEdit">Cancel – keep bag as it is</button></div>`:""}
-    <div class="facts"><div><b>Fabric:</b> ${p.fabric}</div><div><b>Care:</b> ${p.care}</div><div><b>Shipping:</b> Free on orders above ₹1,000</div></div>
+    <div class="facts"><div><b>Fabric:</b> ${p.fabric}</div><div><b>Texture and feel:</b> ${p.feel}</div><div><b>Care:</b> ${p.care}</div><div><b>Shipping:</b> Free on orders above ₹1,000</div></div>
    </div>
   </div>`;
 }
@@ -151,21 +152,32 @@ function bill(){
   return `<div class="bill"><div><span>Items (MRP)</span><span>${rs(mrpTotal())}</span></div>
    ${mrpTotal()>subtotal()?`<div><span>Discount</span><span>− ${rs(mrpTotal()-subtotal())}</span></div>`:""}
    <div><span>Delivery</span><span class="${ship()?'':'free'}">${ship()?rs(ship()):"FREE"}</span></div>
-   <div class="tot"><span>Total</span><span>${rs(total())}</span></div></div>`;
+   <div class="tot"><span>Total <span class="small muted" style="font-weight:400">(incl. all taxes)</span></span><span>${rs(total())}</span></div></div>`;
 }
+function savedPanel(){ return st.saved.length?`<div class="panel" style="margin-top:14px"><h3>Saved for later (${st.saved.length})</h3>${st.saved.map((x,k)=>{const p=byId(x.pid);return `<div class="item" style="grid-template-columns:60px 1fr auto">${img(p,x.colour)}<div><b>${esc(x.colour)} ${p.name}</b><div class="small" style="color:var(--err)">Sold out: kept here in case it comes back</div></div><button class="link small" data-unsave="${k}">Remove</button></div>`}).join("")}</div>`:""; }
 function S3(){
-  if(!st.bag.length) return `${stepper("S3")}<div class="empty"><h2 style="margin-bottom:6px">Your bag is empty</h2><button class="btn" id="shop">Browse dupattas</button></div>`;
+  if(!st.bag.length) return `${stepper("S3")}<div class="empty"><h2 style="margin-bottom:6px">Your bag is empty</h2><button class="btn" id="shop">Browse dupattas</button></div>${savedPanel()}`;
   const blocked=st.bag.some(i=>isSold(i.pid,i.colour));
-  return `${stepper("S3")}<div class="two"><div class="panel"><h3>My Bag (${st.bag.reduce((s,i)=>s+i.qty,0)})</h3>${st.bag.map((i,idx)=>bagItem(i,idx,{controls:true})).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">')}</div>
+  const savedHTML=savedPanel();
+  return `${stepper("S3")}<div class="two"><div><div class="panel"><h3>My Bag (${st.bag.reduce((s,i)=>s+i.qty,0)})</h3>${st.bag.map((i,idx)=>bagItem(i,idx,{controls:true})).join('<hr style="border:0;border-top:1px solid var(--line);margin:14px 0">')}</div>${savedHTML}</div>
   <div class="panel"><h3>Order summary</h3>${bill()}
    <div class="small" style="margin-top:10px">${st.pin&&validPin(st.pin)?`<span style="color:var(--ok);font-weight:500">Estimated delivery to ${st.pin}: ${eta()}</span>`:`<span class="muted">Delivery date shown once you enter a PIN code.</span>`}</div>
    <button class="btn block" style="margin-top:14px" id="toCheckout" ${blocked?"disabled":""}>CONTINUE TO DELIVERY</button>
    ${blocked?`<div class="small" style="color:var(--err);margin-top:6px">Change the sold-out colour to continue.</div>`:""}
    <div style="margin-top:10px;text-align:center"><button class="link small" id="keep">Continue shopping</button></div></div></div>`;
 }
+const DIGITS={phone:10,pin:6};
+function countHTML(k){
+  const v=st.form[k], n=v.length, need=DIGITS[k];
+  const rules = k==="pin" ? [[n===6,`Exactly 6 digits (${n} of 6)`],[n>0&&v[0]!=="0","Doesn’t start with 0"]]
+                          : [[n===10,`Exactly 10 digits (${n} of 10)`],[n>0&&/^[6-9]/.test(v),"Starts with 6, 7, 8 or 9"]];
+  const li=rules.map(([ok,t])=>`<li style="color:${ok?'var(--ok)':'var(--muted)'};list-style:none">${ok?'✓':'○'} ${t}</li>`).join("");
+  const note=st.stripped&&st.stripped[k]?`<li style="list-style:none;color:var(--info)">Spaces and other characters removed</li>`:"";
+  return `<ul style="margin:4px 0 0;padding:0;font-size:12.5px;line-height:1.5">${li}${note}</ul>`;
+}
 function fld(k,label,type="text",cls="",extra=""){
-  const e=st.errors[k];
-  return `<div class="${cls}"><label class="f" for="f_${k}">${label}</label><input type="${type}" id="f_${k}" data-k="${k}" value="${esc(st.form[k])}" class="${e?'bad':''}" ${e?`aria-invalid="true" aria-describedby="e_${k}"`:""} ${extra}>${e?`<div class="ferr" id="e_${k}">${e}</div>`:""}</div>`;
+  const e=st.errors[k]; const cnt=DIGITS[k]?`<div class="small muted" id="cnt_${k}" aria-live="polite" style="margin-top:3px">${countHTML(k)}</div>`:"";
+  return `<div class="${cls}"><label class="f" for="f_${k}">${label}</label><input type="${type}" id="f_${k}" data-k="${k}" value="${esc(st.form[k])}" class="${e?'bad':''}" ${e?`aria-invalid="true" aria-describedby="e_${k}"`:""} ${extra}>${cnt}${e?`<div class="ferr" id="e_${k}">${e}</div>`:""}</div>`;
 }
 function S4(){
   const errN=Object.keys(st.errors).length;
@@ -174,13 +186,13 @@ function S4(){
    <h3>Delivery address</h3>
    <div class="form-grid">
     ${fld("name","Recipient’s full name","text","full",'autocomplete="off"')}
-    ${fld("phone","Mobile number (10 digits)","tel","",'inputmode="numeric" maxlength="10"')}
+    ${fld("phone","Mobile number (10 digits)","tel","",'inputmode="numeric"')}
     ${fld("email","Email for order updates (optional)","email")}
     ${fld("addr1","House / flat no., street","text","full")}
     ${fld("addr2","Area / landmark (optional)","text","full")}
     ${fld("city","City")}
     <div><label class="f" for="f_state">State</label><select id="f_state" data-k="state" class="${st.errors.state?'bad':''}"><option value="">Select state</option>${STATES.map(s=>`<option ${st.form.state===s?"selected":""}>${s}</option>`).join("")}</select>${st.errors.state?`<div class="ferr">${st.errors.state}</div>`:""}</div>
-    ${fld("pin","PIN code (6 digits)","text","",'inputmode="numeric" maxlength="6"')}
+    ${fld("pin","PIN code (6 digits)","text","",'inputmode="numeric"')}
     <div class="small" style="align-self:end;padding-bottom:12px;color:var(--ok);font-weight:500" id="etaNote">${validPin(st.form.pin)?"Estimated delivery: "+eta():""}</div>
    </div>
    <h3 style="margin-top:22px">Payment method</h3>
@@ -225,11 +237,12 @@ function S6(){
    <div><h3 style="margin-bottom:2px">Sorry – ${esc(i.colour)} just sold out</h3>
    <div>The <b>${esc(i.colour)} ${p.name}</b> sold out while it was in your bag. <b>Your order has not been placed and nothing was charged.</b> Pick a replacement below and you’ll go straight back to review.</div>
    <div class="kept"><div>Delivery address kept (${esc(st.form.name)}, ${esc(st.form.city)} ${esc(st.form.pin)})</div><div>Payment method kept (${{UPI:"UPI",COD:"Cash on delivery",CARD:"Card"}[st.pay]})</div><div>Quantity kept (${i.qty})</div></div></div></div>
-   <div class="opts">
+   <div class="opts" style="grid-template-columns:repeat(3,1fr)">
     ${other?`<div class="optcard">${img(p,other)}<div><div class="small muted">Same dupatta, other colour</div><b>${esc(other)} ${p.name}</b><div class="small">Free Size (${p.dims}), <span class="price">${rs(p.price)}</span>, <span style="color:var(--ok)">In stock</span></div><div class="small muted">Total stays ${rs(total())}</div><button class="btn" data-swap="same">Choose ${esc(other)}</button></div></div>`:""}
     <div class="optcard">${img(sim,simC)}<div><div class="small muted">Similar dupatta</div><b>${esc(simC)} ${sim.name}</b><div class="small">Free Size (${sim.dims}), <span class="price">${rs(sim.price)}</span>, <span style="color:var(--ok)">In stock</span></div><div class="small muted">New total would be ${rs(sim.price*i.qty+((sim.price*i.qty)>=1000?0:99))}</div><button class="btn ghost" data-swap="sim" data-sim="${sim.id}">Choose this instead</button></div></div>
+    <div class="optcard browse"><svg class="img" viewBox="0 0 70 88" style="background:#F2ECE6;border-radius:4px"><g fill="#B98A86">${[0,1,2].map(r=>[0,1].map(c=>`<rect x="${10+c*28}" y="${8+r*27}" width="22" height="22" rx="3" opacity=".75"/>`).join("")).join("")}</g></svg><div><div class="small muted">Not what you want?</div><b>Browse more dupattas</b><div class="small">Back to the list with your filters kept. Address and payment stay saved; you’ll go straight to review.</div><button class="btn" id="s6browse">Browse more dupattas</button></div></div>
    </div>
-   <div style="margin-top:12px" class="small">Prefer to look around? <button class="link" id="s6bag">Go to bag</button> (your details stay saved).</div>
+   <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:14px">${st.saved.some(x=>x.pid===i.pid&&x.colour===i.colour)?`<span style="color:var(--ok);font-weight:600">✓ ${esc(i.colour)} saved for later: it’s in the Saved for later list in your bag.</span>`:`<button class="btn ghost" id="s6save">♡ Save ${esc(i.colour)} for later</button>`}<button class="btn ghost" id="s6bag">Go to bag</button><span class="small muted">Your details stay saved either way.</span></div>
   </div>
   <div style="opacity:.45;pointer-events:none;margin-top:14px" aria-hidden="true"><div class="two"><div>${reviewBody("S5")}</div><div class="panel"><h3>Total</h3>${bill()}<button class="btn block" disabled style="margin-top:14px">PLACE ORDER</button></div></div></div>`;
 }
@@ -248,7 +261,7 @@ function S8(){
    ${st.bag.map(i=>bagItem(i,0,{})).join("")}
    <div class="rv-row" style="border-top:1px solid var(--line);margin-top:14px"><div class="k">Arriving</div><div><b>${eta()}</b> (estimate)</div><span></span></div>
    <div class="rv-row"><div class="k">Delivering to</div><div>${esc(f.name)}, ${esc(f.addr1)}, ${esc(f.city)} ${esc(f.pin)}</div><span></span></div>
-   <div class="rv-row"><div class="k">Paid</div><div><b>${rs(total())}</b>, ${payL}</div><span></span></div>
+   <div class="rv-row"><div class="k">Paid</div><div><b>${rs(total())} in full</b>, including all taxes and delivery: nothing more to pay. ${payL}</div><span></span></div>
    <div class="rv-row"><div class="k">What’s next</div><div>We’ll message ${esc(f.phone)} when it ships. This order is final (non-returnable).</div><span></span></div>
    <div style="display:flex;gap:10px;margin-top:18px"><button class="btn" id="again">Continue shopping</button><button class="btn ghost" id="reset2">Reset prototype</button></div>
   </div>`;
@@ -262,7 +275,7 @@ function render(){
   document.getElementById("app").innerHTML=VIEWS[s]();
   document.getElementById("sid").textContent=s+": "+SCREEN_NAMES[s]+(s==="S4"&&Object.keys(st.errors).length?" (error)":"");
   document.getElementById("bagN").textContent=st.bag.reduce((a,i)=>a+i.qty,0);
-  document.title = s+": "+SCREEN_NAMES[s]+" – CSE 463 Prototype – Fabindia Dupatta Checkout Redesign";
+  document.title = s+": "+SCREEN_NAMES[s]+" – Final (revised) – CSE 463 Prototype – Fabindia Dupatta Checkout Redesign";
   const L=document.getElementById("layer");
   L.innerHTML=(st.toast?`<div class="toast" role="status">${st.toast}</div>`:"")+(st.modal?modalHTML():"");
   bind();
@@ -294,11 +307,13 @@ function bind(){
     on("addBtn",()=>{
       if(st.editIndex!==null){ const it=st.bag[st.editIndex]; const old=it.colour; const wasSold=isSold(it.pid,old); if(old!==st.colour){ it.colour=st.colour; if(wasSold||st.recoveryDone){ st.change={idx:st.editIndex,text:`colour changed from ${old} to ${st.colour}`,oldTotal:total(),priceDiff:false}; st.recoveryDone=true; } } st.editIndex=null; go("S3"); st.toast=null; return; }
       const ex=st.bag.find(i=>i.pid===st.pid&&i.colour===st.colour); if(ex) ex.qty+=st.qty||1; else st.bag.push({pid:st.pid,colour:st.colour,qty:st.qty||1});
+      if(st.recoveryBrowse){ const rb=st.recoveryBrowse; const idx=st.bag.findIndex(i=>i.pid===st.pid&&i.colour===st.colour); st.change={idx,text:`${rb.old} (sold out) replaced with ${st.colour} ${byId(st.pid).name}`,oldTotal:rb.oldTotal,priceDiff:total()!==rb.oldTotal}; st.recoveryDone=true; st.recoveryBrowse=null; }
       st.screen="S3"; st.toast=`✓ Added <b>${esc(st.colour)} ${byId(st.pid).name}</b> to your bag`; render(); window.scrollTo(0,0);
     });
   }
   if(s==="S3"){
     on("shop",()=>go("S1")); on("keep",()=>go("S1"));
+    document.querySelectorAll("[data-unsave]").forEach(b=>b.onclick=()=>{st.saved.splice(+b.dataset.unsave,1); render();});
     on("toCheckout",()=>{ if(!st.form.pin&&validPin(st.pin)) st.form.pin=st.pin; st.errors={}; go("S4"); });
     document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{const k=+b.dataset.edit; const it=st.bag[k]; st.editIndex=k; st.pid=it.pid; const p=byId(it.pid); st.colour=isSold(it.pid,it.colour)?(p.colours.find(c=>!isSold(p.id,c))||it.colour):it.colour; go("S2");});
     document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{st.bag.splice(+b.dataset.del,1); if(st.change) st.change=null; render();});
@@ -306,7 +321,7 @@ function bind(){
     document.querySelectorAll("[data-qp]").forEach(b=>b.onclick=()=>{const it=st.bag[+b.dataset.qp]; it.qty=Math.min(5,it.qty+1); render();});
   }
   if(s==="S4"){
-    document.querySelectorAll("[data-k]").forEach(inp=>{ inp.oninput=inp.onchange=()=>{ st.form[inp.dataset.k]=inp.value; if(inp.dataset.k==="pin"){ const n=$("etaNote"); if(n) n.textContent=validPin(inp.value)?"Estimated delivery: "+eta():""; } if(st.triedSubmit&&st.errors[inp.dataset.k]){ const e=validate()[inp.dataset.k]; if(!e){ delete st.errors[inp.dataset.k]; inp.classList.remove("bad"); const m=$("e_"+inp.dataset.k); if(m) m.remove(); } } }; });
+    document.querySelectorAll("[data-k]").forEach(inp=>{ inp.oninput=inp.onchange=()=>{ const k=inp.dataset.k; if(DIGITS[k]){ const d=inp.value.replace(/\D/g,""); st.stripped=st.stripped||{}; st.stripped[k]=d!==inp.value; if(d!==inp.value) inp.value=d; const c=$("cnt_"+k); st.form[k]=d; if(c) c.innerHTML=countHTML(k); } else st.form[k]=inp.value; if(inp.dataset.k==="pin"){ const n=$("etaNote"); if(n) n.textContent=validPin(inp.value)?"Estimated delivery: "+eta():""; } if(st.triedSubmit&&st.errors[inp.dataset.k]){ const e=validate()[inp.dataset.k]; if(!e){ delete st.errors[inp.dataset.k]; inp.classList.remove("bad"); const m=$("e_"+inp.dataset.k); if(m) m.remove(); } } }; });
     document.querySelectorAll('input[name=pay]').forEach(r=>r.onchange=()=>{st.pay=r.value; render();});
     on("editBag",()=>go("S3"));
     on("toReview",()=>{ st.triedSubmit=true; st.errors=validate(); if(Object.keys(st.errors).length){ render(); const first=document.querySelector(".bad"); if(first) first.focus(); window.scrollTo(0,0); return;} go("S5"); });
@@ -317,6 +332,8 @@ function bind(){
   }
   if(s==="S6"){
     on("s6bag",()=>go("S3"));
+    on("s6save",()=>{ const i=st.bag[0]; st.saved.push({pid:i.pid,colour:i.colour}); render(); });
+    on("s6browse",()=>{ const i=st.bag[0]; const p=byId(i.pid); st.recoveryBrowse={old:`${i.colour} ${p.name}`,oldTotal:total()}; st.bag.splice(0,1); go("S1"); });
     document.querySelectorAll("[data-swap]").forEach(b=>b.onclick=()=>{
       const i=st.bag[0]; const p=byId(i.pid); const oldT=total(); const old=`${i.colour} ${p.name}`;
       if(b.dataset.swap==="same"){ const nc=p.colours.find(c=>c!==i.colour); st.change={idx:0,text:`colour changed from ${i.colour} to ${nc}`,oldTotal:oldT,priceDiff:false}; i.colour=nc; }
@@ -329,12 +346,13 @@ function bind(){
 function validate(){
   const f=st.form, e={};
   if(!f.name.trim()) e.name="Enter the recipient’s name.";
-  if(!/^[6-9][0-9]{9}$/.test(f.phone.replace(/\s/g,""))) e.phone="Enter a 10-digit mobile number starting with 6, 7, 8 or 9.";
+  const ent=(d,need,what,eg)=>`You entered ${d.length} digit${d.length===1?"":"s"}${d?` (${d})`:""}. ${what} have exactly ${need} digits, e.g. ${eg}.`;
+  if(!/^[6-9][0-9]{9}$/.test(f.phone)) e.phone=f.phone.length===10?"Mobile numbers start with 6, 7, 8 or 9.":ent(f.phone,10,"Mobile numbers","9811023456");
   if(f.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) e.email="Check the email format (e.g. name@example.com) or leave it blank.";
   if(!f.addr1.trim()) e.addr1="Enter the house / flat number and street.";
   if(!f.city.trim()) e.city="Enter the city.";
   if(!f.state) e.state="Select a state.";
-  if(!validPin(f.pin)) e.pin="PIN codes have exactly 6 digits (e.g. 110016).";
+  if(!validPin(f.pin)) e.pin=f.pin.length===6?"PIN codes don’t start with 0.":ent(f.pin,6,"PIN codes","110016");
   return e;
 }
 function reset(){ st=fresh(); render(); window.scrollTo(0,0); }
