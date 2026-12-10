@@ -138,3 +138,8 @@ input.bad,select.bad{border-color:var(--err);background:#fff8f7}
 .muted{color:var(--muted)}
 .small{font-size:12.5px}
 @media (max-width:900px){header.site{padding:12px 16px;gap:14px}nav.cats{display:none}main{padding:16px}.listing,.pdp,.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.filters{position:static}.opts{grid-template-columns:1fr}.rv-row{grid-template-columns:1fr}}
+
+/* Final version: keep product images inside their column in every browser (overlap seen by P4 in v1) */
+svg.img{display:block;width:100%;height:auto;max-width:100%}
+.pdp>*,.gallery,.listing>*,.two>*{min-width:0}
+.gallery{overflow:hidden}
